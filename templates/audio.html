@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Emotion Recognition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Home</a>
+        
+        <h1>Audio Emotion Recognition</h1>
+        <p class="subtitle">Upload an audio file or record live audio to analyze emotions</p>
+        
+        <!-- Mode Selection -->
+        <div class="audio-mode-selection">
+            <button id="uploadModeBtn" class="mode-btn active" onclick="switchMode('upload')">Upload Audio</button>
+            <button id="recordModeBtn" class="mode-btn" onclick="switchMode('record')">Record Audio</button>
+        </div>
+        
+        <!-- Upload Mode -->
+        <div id="uploadMode" class="input-section">
+            <input type="file" id="audioInput" accept="audio/*" onchange="handleFileSelect(event)">
+            <button id="analyzeUploadBtn" onclick="analyzeAudio()" disabled>Analyze Audio</button>
+        </div>
+        
+        <!-- Record Mode -->
+        <div id="recordMode" class="input-section" style="display: none;">
+            <div class="record-controls">
+                <button id="startRecordBtn" onclick="startRecording()">
+                    <span>🎤</span> Start Recording
+                </button>
+                <button id="stopRecordBtn" onclick="stopRecording()" disabled>
+                    <span>⏹️</span> Stop Recording
+                </button>
+            </div>
+            <div id="recordingStatus" class="recording-status"></div>
+            <audio id="audioPlayback" controls style="display: none; width: 100%; margin-top: 15px;"></audio>
+            <button id="analyzeRecordBtn" onclick="analyzeRecordedAudio()" style="display: none; margin-top: 15px;">Analyze Recorded Audio</button>
+        </div>
+        
+        <div id="result" class="result hidden">
+            <h3>Detected Emotion:</h3>
+            <div id="emotionResult" class="emotion-result"></div>
+        </div>
+        
+        <div id="loading" class="loading hidden">
+            <p>Processing audio...</p>
+        </div>
+    </div>
+    
+    <script src="/static/js/audio.js"></script>
+</body>
+</html>

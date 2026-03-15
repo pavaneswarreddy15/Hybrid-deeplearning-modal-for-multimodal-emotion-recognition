@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Emotion Recognition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Home</a>
+        
+        <h1>Live Video Emotion Recognition</h1>
+        <p class="subtitle">Real-time emotion detection from webcam</p>
+        
+        <div class="video-container">
+            <img id="videoStream" src="" style="display: none; width: 100%; max-width: 640px; border-radius: 8px; border: 3px solid #667eea;">
+            <div id="placeholder" style="width: 100%; max-width: 640px; height: 480px; background: #f0f0f0; border-radius: 8px; border: 3px solid #667eea; display: flex; align-items: center; justify-content: center; color: #666;">
+                <p>Click "Start Camera" to begin detection</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn" onclick="startCamera()">Start Camera</button>
+            <button id="stopBtn" onclick="stopCamera()" disabled>Stop Camera</button>
+        </div>
+        
+        <div class="result">
+            <h3>Status:</h3>
+            <div id="status" class="emotion-result">
+                <p>Ready to start</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/video.js"></script>
+</body>
+</html>

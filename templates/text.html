@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Emotion Recognition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Home</a>
+        
+        <h1>Text Emotion Recognition</h1>
+        <p class="subtitle">Enter text to analyze emotions</p>
+        
+        <div class="input-section">
+            <textarea id="textInput" placeholder="Type or paste your text here..." rows="6"></textarea>
+            <button id="analyzeBtn" onclick="analyzeText()">Analyze Emotion</button>
+        </div>
+        
+        <div id="result" class="result hidden">
+            <h3>Detected Emotion:</h3>
+            <div id="emotionResult" class="emotion-result"></div>
+        </div>
+        
+        <div id="loading" class="loading hidden">
+            <p>Analyzing...</p>
+        </div>
+    </div>
+    
+    <script src="/static/js/text.js"></script>
+</body>
+</html>
